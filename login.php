@@ -44,6 +44,7 @@ if ($loginSubmitted){
 
 
 <html lang="en">
+<!-- Page metadata and stylesheet -->
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -52,12 +53,15 @@ if ($loginSubmitted){
 </head>
 
 <body class="login-page">
+    <!-- Decorative login background -->
     <img class="login-background" src="images/background-login.png" alt="christmas background" onerror="this.style.display='none'">
 
+    <!-- Login form and account actions -->
     <main class="login-content">
         <h1>User Login</h1>
 
         <form class="login-form" method="POST">
+            <!-- User credentials and validation feedback -->
             <div class="login-field">
                 <label for="email">Enter Email</label>
                 <input id="email" name="email" type="email" autocomplete="email">
@@ -71,14 +75,17 @@ if ($loginSubmitted){
                 <?php endif; ?>
             </div>
 
+            <!-- Password recovery and sign-up links -->
             <a class="forgot-link" href="#">Forgot Password?</a>
 
             <p class="signup-prompt">Don't have an account? <a href="sign-up.php">Create one</a></p>
 
+            <!-- Submit login credentials -->
             <button class="login-button" type="submit">Login</button>
         </form>
     </main>
 
+    <!-- Optional decorative foreground image -->
     <img class="login-bottom-image" src="" alt="" onerror="this.style.display='none'">
 </body>
 </html>

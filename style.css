@@ -1,7 +1,9 @@
+/* Font imports */
 @import url('https://fonts.googleapis.com/css2?family=Single+Day&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Mystery+Quest&display=swap');
+
+/* Shared theme colors */
 :root{
-    /* color scheme */
     --green: #034f1b;
     --beige: #e6dcb1;
     --yellow: #ceac5c;
@@ -9,12 +11,14 @@
     --dark-red: #7e121d;
 }
 
+/* Shared page width */
 body{
     max-width: 450px;
     margin-left: auto;
     margin-right: auto;
 }
 
+/* Dashboard page background and layout */
 .dashboard-page{
     min-height: 100vh;
     max-width: 450px;
@@ -29,6 +33,7 @@ body{
     font-family: "Single Day", cursive;
 }
 
+/* Dashboard spacing and title */
 .dashboard{
     box-sizing: border-box;
     width: 100%;
@@ -53,6 +58,7 @@ body{
     text-align: center;
 }
 
+/* Shared dashboard section headings */
 .cards-section h2,
 .saving-section h2,
 .budget-copy h2,
@@ -60,6 +66,7 @@ body{
     font: 900 36px/1 "Single Day", cursive;
 }
 
+/* Payment cards */
 .cards-section h2{
     margin-bottom: 12px;
 }
@@ -142,6 +149,7 @@ body{
     font: 900 48px/0.8 Arial, sans-serif;
 }
 
+/* Savings account and jar illustration */
 .saving-section{
     margin-top: 28px;
 }
@@ -215,58 +223,86 @@ body{
 .coin-two{ bottom: 22px; left: 22px; }
 .coin-three{ bottom: 16px; right: 18px; }
 
+/* Budget chart and category legend */
 .budget-section{
     display: grid;
-    grid-template-columns: 245px 1fr;
-    gap: 10px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 14px;
     align-items: center;
     margin-top: 20px;
 }
 
+.budget-visual{
+    min-width: 0;
+}
+
 .pie-chart{
     position: relative;
-    width: 245px;
-    height: 245px;
+    width: min(100%, 190px);
+    aspect-ratio: 1;
+    margin: 0 auto 12px;
     border-radius: 50%;
-    background: conic-gradient(
-        #f7be45 0deg 72deg,
-        #f8f3bb 72deg 166deg,
-        #ff9ba5 166deg 310deg,
-        #c47ab7 310deg 328deg,
-        #8177cd 328deg 360deg
-    );
+    background: conic-gradient(from -90deg,
+        #f7be45 0% 30%,
+        #f8f3bb 30% 55%,
+        #ff9ba5 55% 75%,
+        #c47ab7 75% 90%,
+        #8177cd 90% 100%);
 }
 
 .pie-chart::after{
     content: "";
     position: absolute;
-    inset: 4px;
+    inset: 27%;
     border-radius: 50%;
-    background: conic-gradient(
-        from -90deg,
-        transparent 0 55deg,
-        #fff 55deg 60deg,
-        transparent 60deg 158deg,
-        #fff 158deg 164deg,
-        transparent 164deg 224deg,
-        #fff 224deg 230deg,
-        transparent 230deg 360deg
-    );
-    clip-path: polygon(50% 50%, 0 0, 100% 0, 100% 100%, 0 100%);
+    background: #fff;
 }
 
-.pie-label{
+.pie-total{
     position: absolute;
     z-index: 2;
-    font: 400 23px/1 Arial, sans-serif;
+    inset: 27%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: Arial, sans-serif;
+    text-align: center;
 }
 
-.label-food{ left: 42px; bottom: 45px; }
-.label-bills{ left: 96px; bottom: 18px; }
-.label-gifts{ right: 32px; bottom: 72px; }
-.label-travel{ right: 55px; top: 70px; }
-.label-savings{ right: 8px; top: 12px; }
+.pie-total strong{ font-size: clamp(20px, 5vw, 26px); }
+.pie-total small{ margin-top: 3px; font-size: 11px; }
 
+.budget-legend{
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 5px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font: 15px/1.1 Arial, sans-serif;
+}
+
+.budget-legend li{
+    display: grid;
+    grid-template-columns: 10px 1fr auto;
+    gap: 6px;
+    align-items: center;
+}
+
+.legend-swatch{
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+}
+
+.swatch-food{ background: #f7be45; }
+.swatch-bills{ background: #f8f3bb; }
+.swatch-gifts{ background: #ff9ba5; }
+.swatch-travel{ background: #c47ab7; }
+.swatch-savings{ background: #8177cd; }
+
+/* Budget income summary */
 .budget-copy{
     text-align: left;
 }
@@ -291,6 +327,7 @@ body{
     margin-bottom: 12px;
 }
 
+/* Send money form */
 .send-section{
     margin-top: 18px;
 }
@@ -323,14 +360,14 @@ body{
     font: 900 38px/1 "Single Day", cursive;
 }
 
+/* Compact dashboard layout */
 @media (max-width: 420px){
     .dashboard{ padding-left: 16px; padding-right: 16px; }
     .cards-row{ grid-template-columns: 1fr 118px; gap: 12px; }
-    .budget-section{ grid-template-columns: 220px 1fr; }
-    .pie-chart{ width: 220px; height: 220px; }
     .income{ font-size: 40px; }
 }
 
+/* Login page background and content layout */
 .login-page{
     position: relative;
     min-height: 100vh;
@@ -374,6 +411,7 @@ body{
     text-align: center;
 }
 
+/* Login heading and credential fields */
 .login-content h1{
     margin: 0 0 clamp(26px, 5vh, 48px);
     color: var(--green);
@@ -436,6 +474,7 @@ body{
     background: rgba(3, 79, 27, 0.5);
 }
 
+/* Login links and account actions */
 .forgot-link,
 .signup-prompt a{
     color: var(--beige);
