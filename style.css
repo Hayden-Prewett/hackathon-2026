@@ -19,8 +19,8 @@ body{
     width: min(450px, 100vw);
     margin: 0 auto;
     overflow: hidden;
-    background: #b7b0a5;
-    color: #fff;
+    background: var(--beige);
+    color: var(--beige);
     font-family: Georgia, "Times New Roman", serif;
 }
 
@@ -58,7 +58,7 @@ body{
 
 .login-content h1{
     margin: 0 0 clamp(26px, 5vh, 48px);
-    color: #14795f;
+    color: var(--green);
     font-family: Georgia, "Times New Roman", serif;
     font-size: clamp(58px, 16.5vw, 78px);
     line-height: 0.9;
@@ -84,7 +84,7 @@ body{
 .login-field label{
     display: block;
     margin: 0 0 8px 5%;
-    color: #fff;
+    color: var(--beige);
     font-size: clamp(23px, 6vw, 29px);
     line-height: 1;
     font-weight: 700;
@@ -94,25 +94,33 @@ body{
 .login-field input{
     box-sizing: border-box;
     width: 100%;
-    height: clamp(70px, 10vh, 84px);
-    border: 6px solid rgba(255, 255, 255, 0.88);
+    height: 70px;
+    border: 6px solid var(--beige);
     border-radius: 38px;
     outline: none;
-    background: rgba(93, 87, 79, 0.34);
+    background: rgba(3, 79, 27, 0.34);
     box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.12);
-    color: #fff;
+    color: var(--beige);
     padding: 0 24px;
     font: 700 20px Georgia, "Times New Roman", serif;
 }
 
+.login-message{
+    margin: 8px 5% 0;
+    color: whitesmoke;
+    font-size: 18px;
+    font-weight: 700;
+    text-align: left;
+}
+
 .login-field input:focus{
-    border-color: #fff;
-    background: rgba(93, 87, 79, 0.5);
+    border-color: var(--yellow);
+    background: rgba(3, 79, 27, 0.5);
 }
 
 .forgot-link,
 .signup-prompt a{
-    color: #fff;
+    color: var(--beige);
     text-decoration: none;
 }
 
@@ -129,14 +137,18 @@ body{
     text-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
 }
 
+.signup-prompt a{
+    text-decoration: underline;
+}
+
 .login-button{
     width: 76%;
     height: clamp(68px, 9vh, 78px);
     margin: 0 auto;
     border: 0;
     border-radius: 38px;
-    background: #087d72;
-    color: #fff;
+    background: var(--green);
+    color: var(--beige);
     box-shadow: 0 8px 16px rgba(0, 0, 0, 0.16);
     font: 900 clamp(31px, 8vw, 40px)/1 Arial, sans-serif;
     cursor: pointer;
@@ -144,7 +156,7 @@ body{
 
 .login-button:hover,
 .login-button:focus-visible{
-    background: #05675f;
+    background: var(--dark-red);
 }
 
 .login-button:active{

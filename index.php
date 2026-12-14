@@ -8,7 +8,7 @@
 <body>
     <?php include 'scripts/nav.php'; ?>
 
-    
+    <p>home</p>
 
     <?php include 'scripts/footer.php'; ?>
 </body>
