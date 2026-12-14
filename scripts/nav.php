@@ -4,17 +4,10 @@
 		<span class="material-symbols-rounded" aria-hidden="true">home</span>
 		<span>Dashboard</span>
 	</a>
-	<?php if (isset($_SESSION['user_id'])): ?>
-		<a class="mobile-nav-link" href="scripts/logout.php">
-			<span class="material-symbols-rounded" aria-hidden="true">logout</span>
-			<span>Logout</span>
-		</a>
-	<?php else: ?>
-		<a class="mobile-nav-link<?= $currentPage === 'login.php' ? ' is-current' : '' ?>" href="login.php" <?= $currentPage === 'login.php' ? 'aria-current="page"' : '' ?>>
-			<span class="material-symbols-rounded" aria-hidden="true">login</span>
-			<span>Login</span>
-		</a>
-	<?php endif; ?>
+	<a class="mobile-nav-link" href="scripts/logout.php">
+		<span class="material-symbols-rounded" aria-hidden="true">login</span>
+		<span>Logout</span>
+	</a>
 	<a class="mobile-nav-link<?= $currentPage === 'create-budget.php' ? ' is-current' : '' ?>" href="create-budget.php" <?= $currentPage === 'create-budget.php' ? 'aria-current="page"' : '' ?>>
 		<span class="material-symbols-rounded" aria-hidden="true">edit_calendar</span>
 		<span>Create budget</span>

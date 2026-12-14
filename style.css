@@ -170,6 +170,7 @@ body{
     align-items: center;
     padding: 0 48px;
     overflow: hidden;
+    box-shadow: 0 16px 25px rgba(0, 0, 0, 0.18);
 }
 
 .saving-card strong{
@@ -264,7 +265,7 @@ body{
     display: grid;
     grid-column: 1 / -1;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 5px;
+    gap: 5px 16px;
     margin: 0;
     padding: 0;
     list-style: none;
