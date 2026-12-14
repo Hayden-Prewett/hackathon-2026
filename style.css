@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Single+Day&display=swap');
 :root{
     /* color scheme */
     --green: #034f1b;
@@ -6,6 +7,7 @@
     --light-red: #bd3634;
     --dark-red: #7e121d;
 }
+
 
 body{
     max-width: 450px;
@@ -21,7 +23,7 @@ body{
     overflow: hidden;
     background: var(--beige);
     color: var(--beige);
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: "Single Day", cursive;
 }
 
 .login-background,
@@ -59,7 +61,7 @@ body{
 .login-content h1{
     margin: 0 0 clamp(26px, 5vh, 48px);
     color: var(--green);
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: "Single Day", cursive;
     font-size: clamp(58px, 16.5vw, 78px);
     line-height: 0.9;
     font-weight: 900;
@@ -102,7 +104,7 @@ body{
     box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.12);
     color: var(--beige);
     padding: 0 24px;
-    font: 700 20px Georgia, "Times New Roman", serif;
+    font: 700 20px "Single Day", cursive;
 }
 
 .login-message{
