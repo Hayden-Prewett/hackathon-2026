@@ -1,3 +1,6 @@
+<?php
+session_start();
+?>
 <!DOCTYPE html>
 <html lang="en">
 <!-- Page metadata and stylesheet -->
@@ -8,9 +11,6 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="dashboard-page">
-    <!-- Shared site navigation -->
-    <?php include 'scripts/nav.php'; ?>
-
     <!-- Dashboard content -->
     <main class="dashboard">
         <h1 class="dashboard-title">Dashboard</h1>
@@ -32,7 +32,7 @@
 
                 <button class="add-card" type="button" aria-label="Add a new card">
                     <span class="plus">+</span>
-                    <span>Add<br>new<br>card</span>
+                    <span>Add card</span>
                 </button>
             </div>
         </section>
@@ -55,20 +55,18 @@
         <!-- Budget chart, category legend, and income -->
         <section class="budget-section">
             <div class="budget-visual">
-                <div class="pie-chart" role="img" aria-label="Example budget breakdown: Food 30%, Bills 25%, Gifts 20%, Travel 15%, Savings 10%. Total 100%.">
-                    <span class="pie-total"><strong>100%</strong><small>planned</small></span>
-                </div>
+                <div class="pie-chart" role="img" aria-label="Example Christmas budget breakdown: Gifts 35%, Xmas food 30%, Decorations 15%, Travel 10%, Christmas activities 10%. Total 100%."></div>
                 <ul class="budget-legend" aria-label="Example budget categories">
-                    <li><span class="legend-swatch swatch-food"></span><span>Food</span><strong>30%</strong></li>
-                    <li><span class="legend-swatch swatch-bills"></span><span>Bills</span><strong>25%</strong></li>
-                    <li><span class="legend-swatch swatch-gifts"></span><span>Gifts</span><strong>20%</strong></li>
-                    <li><span class="legend-swatch swatch-travel"></span><span>Travel</span><strong>15%</strong></li>
-                    <li><span class="legend-swatch swatch-savings"></span><span>Savings</span><strong>10%</strong></li>
+                    <li><span class="legend-swatch swatch-gifts"></span><span>Gifts</span><strong>35%</strong></li>
+                    <li><span class="legend-swatch swatch-xmas-food"></span><span>Xmas food</span><strong>30%</strong></li>
+                    <li><span class="legend-swatch swatch-decorations"></span><span>Decorations</span><strong>15%</strong></li>
+                    <li><span class="legend-swatch swatch-travel"></span><span>Travel</span><strong>10%</strong></li>
+                    <li><span class="legend-swatch swatch-activities"></span><span>Christmas activities</span><strong>10%</strong></li>
                 </ul>
             </div>
             <div class="budget-copy">
                 <h2>Budget</h2>
-                <p class="income"><span>INCOME</span>£6600</p>
+                <p class="income">£6600</p>
             </div>
         </section>
 
@@ -82,7 +80,7 @@
         </section>
     </main>
 
-    <!-- Shared site footer -->
-    <?php include 'scripts/footer.php'; ?>
+    <!-- Shared site navigation -->
+    <?php include 'scripts/nav.php'; ?>
 </body>
 </html>

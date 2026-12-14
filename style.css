@@ -1,6 +1,7 @@
 /* Font imports */
 @import url('https://fonts.googleapis.com/css2?family=Single+Day&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Mystery+Quest&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..700,0..1,-50..200&display=swap');
 
 /* Shared theme colors */
 :root{
@@ -38,7 +39,7 @@ body{
     box-sizing: border-box;
     width: 100%;
     min-height: 100vh;
-    padding: 18px 26px 28px;
+    padding: 18px 26px 120px;
 }
 
 .dashboard h1,
@@ -137,6 +138,7 @@ body{
     font: 400 27px/1.15 "Single Day", cursive;
 }
 
+
 .plus{
     display: flex;
     width: 58px;
@@ -151,7 +153,7 @@ body{
 
 /* Savings account and jar illustration */
 .saving-section{
-    margin-top: 28px;
+    margin-top: 36px;
 }
 
 .saving-section h2{
@@ -229,7 +231,7 @@ body{
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 14px;
     align-items: center;
-    margin-top: 20px;
+    margin-top: 36px;
 }
 
 .budget-visual{
@@ -243,10 +245,10 @@ body{
     margin: 0 auto 12px;
     border-radius: 50%;
     background: conic-gradient(from -90deg,
-        #f7be45 0% 30%,
-        #f8f3bb 30% 55%,
-        #ff9ba5 55% 75%,
-        #c47ab7 75% 90%,
+        #f7be45 0% 35%,
+        #f8f3bb 35% 65%,
+        #ff9ba5 65% 80%,
+        #c47ab7 80% 90%,
         #8177cd 90% 100%);
 }
 
@@ -257,21 +259,6 @@ body{
     border-radius: 50%;
     background: #fff;
 }
-
-.pie-total{
-    position: absolute;
-    z-index: 2;
-    inset: 27%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-family: Arial, sans-serif;
-    text-align: center;
-}
-
-.pie-total strong{ font-size: clamp(20px, 5vw, 26px); }
-.pie-total small{ margin-top: 3px; font-size: 11px; }
 
 .budget-legend{
     display: grid;
@@ -296,11 +283,11 @@ body{
     border-radius: 2px;
 }
 
-.swatch-food{ background: #f7be45; }
-.swatch-bills{ background: #f8f3bb; }
-.swatch-gifts{ background: #ff9ba5; }
+.swatch-gifts{ background: #f7be45; }
+.swatch-xmas-food{ background: #f8f3bb; }
+.swatch-decorations{ background: #ff9ba5; }
 .swatch-travel{ background: #c47ab7; }
-.swatch-savings{ background: #8177cd; }
+.swatch-activities{ background: #8177cd; }
 
 /* Budget income summary */
 .budget-copy{
@@ -309,8 +296,6 @@ body{
 
 .budget-copy h2{
     margin: 0 0 30px;
-    padding-bottom: 8px;
-    border-bottom: 6px solid #101010;
     font: 900 36px/1 Arial, sans-serif;
 }
 
@@ -320,16 +305,9 @@ body{
     white-space: nowrap;
 }
 
-.income span{
-    display: block;
-    font: 900 20px/1 Arial, sans-serif;
-    letter-spacing: 2px;
-    margin-bottom: 12px;
-}
-
 /* Send money form */
 .send-section{
-    margin-top: 18px;
+    margin-top: 36px;
 }
 
 .send-section h2{
@@ -518,5 +496,62 @@ body{
 
 .login-button:active{
     transform: translateY(1px);
+}
+
+/* Fixed mobile navigation */
+.mobile-bottom-nav{
+    position: fixed;
+    z-index: 20;
+    left: 50%;
+    bottom: max(10px, env(safe-area-inset-bottom));
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    width: min(420px, calc(100vw - 20px));
+    box-sizing: border-box;
+    padding: 7px 6px;
+    transform: translateX(-50%);
+    border: 1px solid rgba(16, 16, 16, 0.1);
+    border-radius: 27px;
+    background: rgba(255, 255, 255, 0.97);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
+    backdrop-filter: blur(12px);
+}
+
+.mobile-nav-link{
+    display: flex;
+    min-width: 0;
+    min-height: 56px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 3px 1px;
+    border-radius: 18px;
+    color: #555b56;
+    font: 500 10px/1.1 Arial, sans-serif;
+    text-align: center;
+    text-decoration: none;
+}
+
+.mobile-nav-link .material-symbols-rounded{
+    font-size: 23px;
+    line-height: 1;
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+.mobile-nav-link:hover,
+.mobile-nav-link:focus-visible{
+    outline: none;
+    background: rgba(3, 79, 27, 0.09);
+    color: var(--green);
+}
+
+.mobile-nav-link:focus-visible{
+    box-shadow: inset 0 0 0 2px var(--green);
+}
+
+.mobile-nav-link:hover .material-symbols-rounded,
+.mobile-nav-link:focus-visible .material-symbols-rounded{
+    font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
 }
 

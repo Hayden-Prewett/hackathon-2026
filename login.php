@@ -87,5 +87,8 @@ if ($loginSubmitted){
 
     <!-- Optional decorative foreground image -->
     <img class="login-bottom-image" src="" alt="" onerror="this.style.display='none'">
+
+    <!-- Shared mobile navigation -->
+    <?php include 'scripts/nav.php'; ?>
 </body>
 </html>
