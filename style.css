@@ -1,0 +1,14 @@
+:root{
+    /* color scheme */
+    --green: #034f1b;
+    --beige: #e6dcb1;
+    --yellow: #ceac5c;
+    --light-red: #bd3634;
+    --dark-red: #7e121d;
+}
+
+body{
+    max-width: 450px;
+    margin-left: auto;
+    margin-right: auto;
+}
