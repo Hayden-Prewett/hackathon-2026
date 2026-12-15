@@ -1,36 +1,84 @@
 /* Gift finder page.
    Fonts are inherited from style.css so this page matches the rest of the site.
-   Colours are taken from the dashboard and login screenshots; change them here in one place. */
+   Colours come from the dashboard and login screenshots; change them in one place (.gift-body). */
 
-.gift-page {
+[hidden] { display: none !important; }
+
+.gift-body {
     --gift-green: #0a5217;
     --gift-teal: #315b4e;
-    --gift-cream: #e8e0b0;
+    --gift-cream: #f4edc6;
     --gift-yellow: #f6bd42;
+    --gift-red: #b0283e;
     --gift-under: #2e7d4f;
     --gift-over: #b3402f;
 
+    margin: 0;
+    min-height: 100vh;
+    background-color: #0c3b22;
+
+    /* Layers, top to bottom:
+       1-3  a string of coloured lights along the top
+       4-6  flat pastel circles, like the dashboard
+       7    deep green to wine gradient (the login photo's colours)
+       To use the login photo instead, put  url("images/YOUR-FILE.jpg") center / cover fixed no-repeat
+       as an extra first entry in your own copy of this rule. */
+    background-image:
+        radial-gradient(circle at 16px 16px, #ffd96b 0 4px, rgba(255, 217, 107, 0.35) 5px 10px, transparent 11px),
+        radial-gradient(circle at 48px 22px, #ff9aa2 0 4px, rgba(255, 154, 162, 0.35) 5px 10px, transparent 11px),
+        radial-gradient(circle at 80px 16px, #9fd0f5 0 4px, rgba(159, 208, 245, 0.35) 5px 10px, transparent 11px),
+        radial-gradient(circle at 100% 14%, rgba(188, 215, 238, 0.45) 0 110px, transparent 111px),
+        radial-gradient(circle at 0% 62%, rgba(255, 154, 162, 0.30) 0 90px, transparent 91px),
+        radial-gradient(circle at 96% 92%, rgba(246, 189, 66, 0.28) 0 120px, transparent 121px),
+        linear-gradient(180deg, #0c3b22 0%, #1f4d3a 55%, #4a2231 100%);
+    background-size: 96px 36px, 96px 36px, 96px 36px, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+    background-repeat: repeat-x, repeat-x, repeat-x, no-repeat, no-repeat, no-repeat, no-repeat;
+    background-position: top left, top left, top left, 0 0, 0 0, 0 0, 0 0;
+    background-attachment: scroll, scroll, scroll, fixed, fixed, fixed, fixed;
+}
+
+.gift-page {
     max-width: 600px;
     margin: 0 auto;
-    padding: 16px 24px 150px; /* bottom space so the fixed nav never covers results */
+    padding: 56px 24px 150px; /* top space for the lights, bottom space so the fixed nav never covers results */
+}
+
+.gift-page h1,
+.gift-page h2 {
+    color: var(--gift-cream);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
 }
 
 .gift-page h1 {
     text-align: center;
     margin-bottom: 4px;
+    border-color: var(--gift-cream);
+}
+
+.gift-page h1 .material-symbols-rounded {
+    font-size: 1em;
+    vertical-align: -0.12em;
+    color: var(--gift-yellow);
 }
 
 .gift-hint {
     text-align: center;
-    margin: 0 0 24px;
+    margin: 0 0 28px;
+    color: var(--gift-cream);
 }
 
-/* White rounded card, like the dashboard's "Send money" card */
-.gift-card {
-    background: #fff;
+/* White rounded card with a green ribbon band along the top */
+.gift-card,
+.gift-result,
+.gift-message {
+    color: #1b1b1b;
+    background: linear-gradient(90deg, var(--gift-green), var(--gift-teal)) top / 100% 8px no-repeat, #fff;
     border-radius: 32px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
-    padding: 24px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+}
+
+.gift-card {
+    padding: 32px 24px 24px;
     margin-bottom: 32px;
 }
 
@@ -44,12 +92,16 @@
     width: 100%;
     box-sizing: border-box;
     font: inherit;
-    font-size: 1.15rem;
-    padding: 12px 20px;
+    font-size: 1.25rem;
+    padding: 16px 22px;
     margin-bottom: 20px;
-    border: 3px solid var(--gift-cream);
+    border: 3px solid #e8e0b0;
     border-radius: 999px;
     background: #fff;
+}
+
+.gift-card #q {
+    min-height: 58px;
 }
 
 .gift-money {
@@ -70,13 +122,16 @@
 .gift-page input:focus-visible,
 .gift-button:focus-visible,
 .gift-link:focus-visible {
-    outline: 3px solid var(--gift-teal);
+    outline: 3px solid var(--gift-yellow);
     outline-offset: 2px;
 }
 
 /* Dark green pill, like the login button */
 .gift-button {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
     width: 100%;
     font: inherit;
     font-size: 1.4rem;
@@ -88,8 +143,13 @@
     cursor: pointer;
 }
 
-.gift-button:hover {
+.gift-button:hover:not(:disabled) {
     background: var(--gift-teal);
+}
+
+.gift-button:disabled {
+    opacity: 0.75;
+    cursor: progress;
 }
 
 /* Results */
@@ -99,80 +159,115 @@
     padding: 0;
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 24px;
 }
 
 .gift-result {
-    display: flex;
-    gap: 16px;
-    align-items: flex-start;
-    background: #fff;
-    border-radius: 28px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
-    padding: 16px;
+    position: relative;
+    overflow: hidden;
+    padding-top: 8px; /* shows the ribbon band above the photo */
+    animation: gift-rise 0.5s ease both;
+    animation-delay: calc(min(var(--i, 0), 6) * 90ms);
 }
 
 .gift-result--cheapest {
     border: 3px solid var(--gift-yellow);
 }
 
+@keyframes gift-rise {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: none; }
+}
+
+/* Big product photo across the top of the card */
 .gift-result img,
 .gift-noimage {
-    flex: 0 0 96px;
-    width: 96px;
-    height: 96px;
+    display: block;
+    width: 100%;
+    height: 220px;
+    box-sizing: border-box;
     object-fit: contain;
-    border-radius: 18px;
-    background: #f4f1e3;
+    padding: 16px;
+    background: #f7f3de;
+}
+
+.gift-noimage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.gift-noimage .material-symbols-rounded {
+    font-size: 72px;
+    color: var(--gift-teal);
+    opacity: 0.4;
+}
+
+/* Red corner ribbon on the cheapest result */
+.gift-badge {
+    position: absolute;
+    top: 26px;
+    right: -42px;
+    z-index: 1;
+    width: 160px;
+    padding: 4px 0;
+    text-align: center;
+    transform: rotate(45deg);
+    background: var(--gift-red);
+    color: var(--gift-cream);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
 }
 
 .gift-info {
-    flex: 1;
-    min-width: 0;
-}
-
-.gift-badge {
-    display: inline-block;
-    background: var(--gift-yellow);
-    padding: 2px 12px;
-    border-radius: 999px;
-    margin-bottom: 6px;
+    padding: 16px 22px 22px;
 }
 
 /* Long eBay titles are cut off after two lines */
 .gift-name {
-    margin: 0 0 6px;
-    font-size: 1.05rem;
+    margin: 0 0 8px;
+    font-size: 1.1rem;
     display: -webkit-box;
     -webkit-line-clamp: 2;
+    line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
 }
 
 .gift-total {
     margin: 0;
-    font-size: 1.6rem;
+    font-size: 2rem;
+    color: var(--gift-green);
 }
 
 .gift-breakdown {
-    margin: 2px 0 6px;
+    margin: 2px 0 10px;
     font-size: 0.95rem;
 }
 
 .gift-budget {
-    margin: 0 0 10px;
+    display: inline-block;
+    margin: 0 0 14px;
+    padding: 2px 14px;
+    border-radius: 999px;
 }
 
-.gift-budget--under { color: var(--gift-under); }
-.gift-budget--over  { color: var(--gift-over); }
+.gift-budget--under { background: #e3f3e8; color: var(--gift-under); }
+.gift-budget--over  { background: #fbe5e0; color: var(--gift-over); }
 
 .gift-link {
-    display: inline-block;
-    padding: 6px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 18px;
     border: 2px solid var(--gift-teal);
     border-radius: 999px;
     color: var(--gift-teal);
     text-decoration: none;
+}
+
+.gift-link .material-symbols-rounded {
+    font-size: 1.1em;
 }
 
 .gift-link:hover {
@@ -180,15 +275,21 @@
     color: #fff;
 }
 
-/* Empty and error messages */
+/* Loading, empty and error messages */
 .gift-message {
-    background: #fff;
-    border-radius: 28px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
-    padding: 20px 24px;
+    padding: 28px 24px 20px;
     text-align: center;
 }
 
 .gift-message--error {
     border: 3px solid var(--gift-over);
 }
+
+@media (prefers-reduced-motion: reduce) {
+    .gift-result { animation: none; }
+}
+
+
+
+.gift-store { margin: 0 0 4px; font-size: 0.9rem; color: var(--gift-teal); }
+.gift-rating { margin: 0 0 8px; font-size: 0.9rem; }

@@ -22,6 +22,10 @@
 		<span class="material-symbols-rounded" aria-hidden="true">pie_chart</span>
 		<span>View budget</span>
 	</a>
+	    <a class="mobile-nav-link" href="gift-search.php">
+        <span class="material-symbols-rounded" aria-hidden="true">redeem</span>
+        <span>Gifts</span>
+    </a>
 	<a class="mobile-nav-link" href="settings.php">
 		<span class="material-symbols-rounded" aria-hidden="true">settings</span>
 		<span>Settings</span>
