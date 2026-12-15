@@ -86,21 +86,6 @@ $chartStyle = $chartSegments
             </div>
         </section>
 
-        <!-- Savings account balance and jar -->
-        <section class="saving-section">
-            <h2>Savings account</h2>
-            <div class="saving-card">
-                <strong>£1000</strong>
-                <div class="savings-jar" aria-label="Savings jar">
-                    <span class="jar-lid"></span>
-                    <span class="jar-body">SAVINGS</span>
-                    <span class="coin coin-one"></span>
-                    <span class="coin coin-two"></span>
-                    <span class="coin coin-three"></span>
-                </div>
-            </div>
-        </section>
-
         <!-- Budget chart, category legend, and total allocation -->
         <section class="budget-section">
             <div class="budget-visual">
@@ -146,6 +131,21 @@ $chartStyle = $chartSegments
             <?php endif; ?>
         </section>
 
+        <!-- Savings account balance and jar -->
+        <section class="saving-section">
+            <h2>Savings account</h2>
+            <div class="saving-card">
+                <strong>£1000</strong>
+                <div class="savings-jar" aria-label="Savings jar">
+                    <span class="jar-lid"></span>
+                    <span class="jar-body">SAVINGS</span>
+                    <span class="coin coin-one"></span>
+                    <span class="coin coin-two"></span>
+                    <span class="coin coin-three"></span>
+                </div>
+            </div>
+        </section>
+
         <!-- Send money form -->
         <section class="send-section">
             <h2>Send money</h2>
@@ -153,6 +153,15 @@ $chartStyle = $chartSegments
                 <label for="amount">Enter the amount</label>
                 <input id="amount" name="amount" type="text" inputmode="decimal" value="£00.00">
             </form>
+        </section>
+
+        <!-- Credits -->
+        <section class="credits-section">
+            <h2> Designed & Developed by: </h2>
+            <p><a href="https://haydenp.co.uk/"> Hayden Prewett </a></p>
+            <p> Andrii Volovelskyi </p>
+            <p> Mohammad Bayat </p>
+            <p> Otto Carimbo </p>
         </section>
     </main>
 

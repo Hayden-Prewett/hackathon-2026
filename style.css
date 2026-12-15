@@ -1255,3 +1255,13 @@ body{
         gap: 24px;
     }
 }
+
+/* credits section */
+.credits-section{
+    margin-top: 40px;
+}
+
+.credits-section a{
+    text-decoration: underline;
+    color: black;
+}
