@@ -82,7 +82,7 @@ body{
 .credit-card{
     box-sizing: border-box;
     height: 170px;
-    padding: 16px 24px 10px;
+    padding: 16px clamp(12px, 5.3vw, 24px) 10px;
     border-radius: 34px;
     background:
         radial-gradient(circle at 55% 45%, rgba(230, 220, 177, 0.35), transparent 28%),
@@ -111,7 +111,7 @@ body{
 .card-number{
     margin: 7px 0 3px;
     color: var(--yellow);
-    font: 700 17px/1 Arial, sans-serif;
+    font: 700 clamp(12px, 3.8vw, 17px)/1 Arial, sans-serif;
     white-space: nowrap;
 }
 
@@ -346,7 +346,15 @@ body{
 /* Compact dashboard layout */
 @media (max-width: 420px){
     .dashboard{ padding-left: 16px; padding-right: 16px; }
-    .cards-row{ grid-template-columns: 1fr 118px; gap: 12px; }
+    .cards-row{ grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .add-card{
+        display: flex;
+        height: 90px;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+    }
+    .plus{ margin: 0; }
     .income{ font-size: 40px; }
 }
 
@@ -649,7 +657,7 @@ body{
     left: 50%;
     bottom: max(10px, env(safe-area-inset-bottom));
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     width: min(420px, calc(100vw - 20px));
     box-sizing: border-box;
     padding: 7px 6px;
@@ -702,4 +710,182 @@ body{
 .mobile-nav-link:hover .material-symbols-rounded,
 .mobile-nav-link:focus-visible .material-symbols-rounded{
     font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+}
+
+/* Budget page */
+.budget-page{
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 5% 5%, rgba(3, 79, 27, 0.1) 0 3px, transparent 4px),
+        radial-gradient(circle at 95% 32%, rgba(72, 170, 214, 0.12) 0 5px, transparent 6px),
+        #fff;
+    color: #111;
+    font-family: "Single Day", cursive;
+}
+
+.budget-dashboard{
+    box-sizing: border-box;
+    min-height: 100vh;
+    padding: 22px 18px 112px;
+}
+
+.budget-title{
+    width: fit-content;
+    margin: 0 auto 24px;
+    padding: 0 20px 5px;
+    border-bottom: 5px solid #111;
+    font: 900 34px/1.1 "Mystery Quest", system-ui;
+    text-align: center;
+}
+
+.budget-overview{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.budget-ring{
+    display: grid;
+    width: min(220px, 62vw);
+    aspect-ratio: 1;
+    place-items: center;
+    border-radius: 50%;
+    background: conic-gradient(
+        from -90deg,
+        #43c663 0deg var(--spent-angle),
+        #d9f0df var(--spent-angle) 360deg
+    );
+}
+
+.budget-ring-center{
+    display: flex;
+    width: 82%;
+    aspect-ratio: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #fff;
+    text-align: center;
+}
+
+.budget-ring-center strong{
+    font: 700 clamp(25px, 7vw, 34px)/1 Arial, sans-serif;
+}
+
+.budget-ring-center span{
+    margin-top: 7px;
+    color: #52605a;
+    font: 600 13px/1.3 Arial, sans-serif;
+}
+
+.budget-spending{
+    width: min(100%, 340px);
+}
+
+.budget-spending-heading{
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.budget-spending-heading h2,
+.budget-spending-heading strong{
+    margin: 0;
+    font: 900 25px/1.2 "Single Day", cursive;
+}
+
+.budget-spending-heading strong{
+    color: #034f1b;
+}
+
+.budget-spending > p{
+    margin: 5px 0 9px;
+    color: #52605a;
+    font: 13px/1.3 Arial, sans-serif;
+}
+
+.budget-progress{
+    height: 10px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #d9f0df;
+}
+
+.budget-progress span{
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: #43c663;
+}
+
+.spending-categories{
+    width: min(100%, 380px);
+    margin: 30px auto 0;
+}
+
+.spending-categories h2{
+    margin: 0 0 12px;
+    font: 900 25px/1.1 "Single Day", cursive;
+}
+
+.spending-categories ul{
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.spending-category{
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr) auto;
+    min-height: 52px;
+    align-items: center;
+    gap: 10px;
+    padding: 5px 10px 5px 6px;
+    border-radius: 16px;
+    background: #e7f0e5;
+}
+
+.category-icon{
+    display: grid;
+    width: 40px;
+    height: 40px;
+    place-items: center;
+    border: 3px solid #2d7545;
+    border-radius: 50%;
+    background: #fff;
+    color: #205b35;
+    font-size: 24px;
+}
+
+.category-name{
+    font: 700 20px/1.1 "Single Day", cursive;
+}
+
+.category-amount{
+    min-width: 76px;
+    padding: 8px 10px;
+    border: 1px solid #008e80;
+    border-radius: 8px;
+    background: #008e80;
+    color: #fff;
+    font: 600 14px/1 Arial, sans-serif;
+    text-align: center;
+}
+
+@media (min-width: 600px){
+    .budget-dashboard{
+        max-width: 480px;
+        margin: 0 auto;
+        padding-right: 28px;
+        padding-left: 28px;
+    }
+
+    .budget-overview{
+        gap: 24px;
+    }
 }
