@@ -14,6 +14,7 @@ $spending = [
     ['name' => 'Shopping', 'amount' => 100.00, 'icon' => 'shopping_bag'],
 ];
 $amountSpent = array_sum(array_column($spending, 'amount'));
+$largestCategorySpend = max(array_column($spending, 'amount'));
 $amountRemaining = max(0, $totalBudget - $amountSpent);
 $spentPercentage = $totalBudget > 0
     ? min(100, ($amountSpent / $totalBudget) * 100)
@@ -65,13 +66,30 @@ $spentAngle = number_format($spentPercentage * 3.6, 2, '.', '');
         </section>
 
         <section class="spending-categories" aria-labelledby="categories-title">
-            <h2 id="categories-title">Your spending</h2>
+            <h2 id="categories-title">Spending by category</h2>
             <ul>
                 <?php foreach ($spending as $category): ?>
-                    <li class="spending-category">
+                    <?php
+                    $categoryShare = $largestCategorySpend > 0
+                        ? ($category['amount'] / $largestCategorySpend) * 100
+                        : 0;
+                    $categoryAmount = number_format($category['amount'], 2, '.', '');
+                    ?>
+                    <li
+                        class="spending-category"
+                        style="--category-share: <?= number_format($categoryShare, 2, '.', '') ?>%"
+                    >
                         <span class="category-icon material-symbols-rounded" aria-hidden="true"><?= htmlspecialchars($category['icon'], ENT_QUOTES, 'UTF-8') ?></span>
                         <span class="category-name"><?= htmlspecialchars($category['name'], ENT_QUOTES, 'UTF-8') ?></span>
                         <strong class="category-amount">£<?= number_format($category['amount'], 2) ?></strong>
+                        <span
+                            class="category-meter"
+                            role="progressbar"
+                            aria-label="<?= htmlspecialchars($category['name'], ENT_QUOTES, 'UTF-8') ?> spending compared with the highest category"
+                            aria-valuemin="0"
+                            aria-valuemax="<?= number_format($largestCategorySpend, 2, '.', '') ?>"
+                            aria-valuenow="<?= $categoryAmount ?>"
+                        ><span></span></span>
                     </li>
                 <?php endforeach; ?>
             </ul>

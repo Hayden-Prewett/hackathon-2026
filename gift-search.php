@@ -1,4 +1,4 @@
-i<?php
+<?php
 session_start();
 // If your other pages redirect logged-out users to login.php, copy that check from view-budget.php here.
 
