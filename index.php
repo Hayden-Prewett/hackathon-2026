@@ -158,8 +158,8 @@ $chartStyle = $chartSegments
         <!-- Credits -->
         <section class="credits-section">
             <h2> Designed & Developed by: </h2>
-            <p><a href="https://haydenp.co.uk/"> Hayden Prewett </a></p>
-            <p> Andrii Volovelskyi </p>
+            <p><a href="https://haydenp.co.uk/" target="_blank"> Hayden Prewett </a></p>
+            <p><a href="https://www.linkedin.com/in/andrii-volovelskyi-0203a1329" target="_blank" Andrii Volovelskyi </a></p>
             <p> Mohammad Bayat </p>
             <p> Otto Carimbo </p>
         </section>
