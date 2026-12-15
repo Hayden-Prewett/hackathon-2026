@@ -706,14 +706,16 @@ body{
 .mobile-bottom-nav{
     position: fixed;
     z-index: 20;
-    left: 50%;
+    top: auto;
+    right: 0;
     bottom: max(10px, env(safe-area-inset-bottom));
+    left: 0;
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
     width: min(420px, calc(100vw - 20px));
     box-sizing: border-box;
+    margin: 0 auto;
     padding: 7px 6px;
-    transform: translateX(-50%);
     border: 1px solid rgba(0, 0, 0, 0.1);
     border-radius: 27px;
     background: rgba(255, 255, 255, 0.97);
