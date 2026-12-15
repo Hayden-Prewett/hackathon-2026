@@ -1,0 +1,194 @@
+/* Gift finder page.
+   Fonts are inherited from style.css so this page matches the rest of the site.
+   Colours are taken from the dashboard and login screenshots; change them here in one place. */
+
+.gift-page {
+    --gift-green: #0a5217;
+    --gift-teal: #315b4e;
+    --gift-cream: #e8e0b0;
+    --gift-yellow: #f6bd42;
+    --gift-under: #2e7d4f;
+    --gift-over: #b3402f;
+
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 16px 24px 150px; /* bottom space so the fixed nav never covers results */
+}
+
+.gift-page h1 {
+    text-align: center;
+    margin-bottom: 4px;
+}
+
+.gift-hint {
+    text-align: center;
+    margin: 0 0 24px;
+}
+
+/* White rounded card, like the dashboard's "Send money" card */
+.gift-card {
+    background: #fff;
+    border-radius: 32px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    padding: 24px;
+    margin-bottom: 32px;
+}
+
+.gift-card label {
+    display: block;
+    font-size: 1.15rem;
+    margin: 0 0 8px;
+}
+
+.gift-card input {
+    width: 100%;
+    box-sizing: border-box;
+    font: inherit;
+    font-size: 1.15rem;
+    padding: 12px 20px;
+    margin-bottom: 20px;
+    border: 3px solid var(--gift-cream);
+    border-radius: 999px;
+    background: #fff;
+}
+
+.gift-money {
+    position: relative;
+}
+
+.gift-money span {
+    position: absolute;
+    left: 20px;
+    top: 12px;
+    font-size: 1.15rem;
+}
+
+.gift-money input {
+    padding-left: 40px;
+}
+
+.gift-page input:focus-visible,
+.gift-button:focus-visible,
+.gift-link:focus-visible {
+    outline: 3px solid var(--gift-teal);
+    outline-offset: 2px;
+}
+
+/* Dark green pill, like the login button */
+.gift-button {
+    display: block;
+    width: 100%;
+    font: inherit;
+    font-size: 1.4rem;
+    padding: 14px 32px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--gift-green);
+    color: var(--gift-cream);
+    cursor: pointer;
+}
+
+.gift-button:hover {
+    background: var(--gift-teal);
+}
+
+/* Results */
+.gift-results {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.gift-result {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    background: #fff;
+    border-radius: 28px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    padding: 16px;
+}
+
+.gift-result--cheapest {
+    border: 3px solid var(--gift-yellow);
+}
+
+.gift-result img,
+.gift-noimage {
+    flex: 0 0 96px;
+    width: 96px;
+    height: 96px;
+    object-fit: contain;
+    border-radius: 18px;
+    background: #f4f1e3;
+}
+
+.gift-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.gift-badge {
+    display: inline-block;
+    background: var(--gift-yellow);
+    padding: 2px 12px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+}
+
+/* Long eBay titles are cut off after two lines */
+.gift-name {
+    margin: 0 0 6px;
+    font-size: 1.05rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.gift-total {
+    margin: 0;
+    font-size: 1.6rem;
+}
+
+.gift-breakdown {
+    margin: 2px 0 6px;
+    font-size: 0.95rem;
+}
+
+.gift-budget {
+    margin: 0 0 10px;
+}
+
+.gift-budget--under { color: var(--gift-under); }
+.gift-budget--over  { color: var(--gift-over); }
+
+.gift-link {
+    display: inline-block;
+    padding: 6px 18px;
+    border: 2px solid var(--gift-teal);
+    border-radius: 999px;
+    color: var(--gift-teal);
+    text-decoration: none;
+}
+
+.gift-link:hover {
+    background: var(--gift-teal);
+    color: #fff;
+}
+
+/* Empty and error messages */
+.gift-message {
+    background: #fff;
+    border-radius: 28px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    padding: 20px 24px;
+    text-align: center;
+}
+
+.gift-message--error {
+    border: 3px solid var(--gift-over);
+}
