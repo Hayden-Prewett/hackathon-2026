@@ -79,10 +79,10 @@ $chartStyle = $chartSegments
                     <p class="cardholder">FIRSTNAME LASTNAME</p>
                 </article>
 
-                <button class="add-card" type="button" aria-label="Add a new card">
+                <a class="add-card" href="add-card.php" aria-label="Add a new card">
                     <span class="plus">+</span>
                     <span>Add card</span>
-                </button>
+                </a>
             </div>
         </section>
 
