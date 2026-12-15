@@ -42,6 +42,22 @@ INSERT INTO `users` (`id`, `name`, `email`, `pword-hash`) VALUES
 (1, 'test', 'test@test.test', '$2y$10$343oK17EQRl/8xcjszorgOlr0ssc9KuL.BIMTMCDhg6RvR/fXmp9C'),
 (2, 'testB', 'testB@test.com', '$2y$10$tURWCypvy2E9D6WqUj285OSX8gdf0Rc62liWG91vfNmGvjwGUWHsO');
 
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `budgets`
+--
+
+CREATE TABLE `budgets` (
+  `id` int(10) NOT NULL AUTO_INCREMENT,
+  `userid` int(10) NOT NULL,
+  `category` varchar(255) NOT NULL,
+  `amount` int(10) NOT NULL,
+  `spent` int(10) NOT NULL DEFAULT 0,
+  PRIMARY KEY (`id`),
+  KEY `userid` (`userid`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 --
 -- Indexes for dumped tables
 --

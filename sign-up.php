@@ -69,6 +69,7 @@ if ($signupSubmitted) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Xmas Budget Calculator - Sign Up</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="images/favicon.png">
 </head>
 <body class="login-page signup-page">
     <img class="login-background" src="images/background-login.png" alt="Christmas background" onerror="this.style.display='none'">
