@@ -10,7 +10,7 @@
 	</a>
 	<a class="mobile-nav-link<?= $currentPage === 'gift-search.php' ? ' is-current' : '' ?>" href="gift-search.php" <?= $currentPage === 'gift-search.php' ? 'aria-current="page"' : '' ?>>
 		<span class="material-symbols-rounded" aria-hidden="true">redeem</span>
-		<span>Gift search</span>
+		<span>Gift finder</span>
 	</a>
 	<?php if (isset($_SESSION['user_id'])): ?>
 		<a class="mobile-nav-link" href="scripts/logout.php">

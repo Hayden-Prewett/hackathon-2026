@@ -119,7 +119,7 @@ try {
 
         <section class="transaction-history" aria-labelledby="transaction-history-title">
             <h2 id="transaction-history-title">Transaction history</h2>
-            <p class="transaction-disclaimer">Example data only — these transactions are illustrative and are not linked to your account.</p>
+            <p class="transaction-disclaimer">Example data only — these transactions are illustrative and are not linked to any data.</p>
             <ul class="transaction-history-list">
                 <li class="transaction-entry">
                     <span class="transaction-icon material-symbols-rounded" aria-hidden="true">redeem</span>
@@ -127,7 +127,7 @@ try {
                         <strong class="transaction-name">Winter Market</strong>
                         <span class="transaction-details">Gifts · 12 Dec 2026</span>
                     </span>
-                    <strong class="transaction-amount">−£24.50</strong>
+                    <strong class="transaction-amount">-£24.50</strong>
                 </li>
                 <li class="transaction-entry">
                     <span class="transaction-icon material-symbols-rounded" aria-hidden="true">restaurant</span>
@@ -135,7 +135,7 @@ try {
                         <strong class="transaction-name">The Holly Cafe</strong>
                         <span class="transaction-details">Food · 10 Dec 2026</span>
                     </span>
-                    <strong class="transaction-amount">−£16.80</strong>
+                    <strong class="transaction-amount">-£16.80</strong>
                 </li>
                 <li class="transaction-entry">
                     <span class="transaction-icon material-symbols-rounded" aria-hidden="true">checkroom</span>
@@ -143,7 +143,7 @@ try {
                         <strong class="transaction-name">Festive Outfitters</strong>
                         <span class="transaction-details">Clothing · 8 Dec 2026</span>
                     </span>
-                    <strong class="transaction-amount">−£39.99</strong>
+                    <strong class="transaction-amount">-£39.99</strong>
                 </li>
             </ul>
         </section>
