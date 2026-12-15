@@ -1,5 +1,9 @@
 <?php
 session_start();
+if (!isset($_SESSION['user_id'])) {
+    header('Location: login.php');
+    exit();
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -56,18 +60,18 @@ session_start();
         <section class="budget-section">
             <div class="budget-visual">
                 <div class="pie-chart" role="img" aria-label="Example Christmas budget breakdown: Gifts 35%, Xmas food 30%, Decorations 15%, Travel 10%, Christmas activities 10%. Total 100%."></div>
-                <ul class="budget-legend" aria-label="Example budget categories">
-                    <li><span class="legend-swatch swatch-gifts"></span><span>Gifts</span><strong>35%</strong></li>
-                    <li><span class="legend-swatch swatch-xmas-food"></span><span>Xmas food</span><strong>30%</strong></li>
-                    <li><span class="legend-swatch swatch-decorations"></span><span>Decorations</span><strong>15%</strong></li>
-                    <li><span class="legend-swatch swatch-travel"></span><span>Travel</span><strong>10%</strong></li>
-                    <li><span class="legend-swatch swatch-activities"></span><span>Christmas activities</span><strong>10%</strong></li>
-                </ul>
             </div>
             <div class="budget-copy">
                 <h2>Budget</h2>
                 <p class="income">£6600</p>
             </div>
+            <ul class="budget-legend" aria-label="Example budget categories">
+                <li><span class="legend-swatch swatch-gifts"></span><span>Gifts</span><strong>35%</strong></li>
+                <li><span class="legend-swatch swatch-xmas-food"></span><span>Xmas food</span><strong>30%</strong></li>
+                <li><span class="legend-swatch swatch-decorations"></span><span>Decorations</span><strong>15%</strong></li>
+                <li><span class="legend-swatch swatch-travel"></span><span>Travel</span><strong>10%</strong></li>
+                <li><span class="legend-swatch swatch-activities"></span><span>Christmas activities</span><strong>10%</strong></li>
+            </ul>
         </section>
 
         <!-- Send money form -->
