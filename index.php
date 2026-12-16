@@ -160,7 +160,7 @@ $chartStyle = $chartSegments
             <h2> Designed & Developed by: </h2>
             <p><a href="https://haydenp.co.uk/" target="_blank"> Hayden Prewett </a></p>
             <p><a href="https://www.linkedin.com/in/andrii-volovelskyi-0203a1329" target="_blank"> Andrii Volovelskyi </a></p>
-            <p> Mohammad Bayat </p>
+            <p><a href="https://www.linkedin.com/in/mohammad-bayat-157561449/" target="_blank"> Mohammad Bayat </a></p>
             <p> Otto Carimbo </p>
         </section>
     </main>
