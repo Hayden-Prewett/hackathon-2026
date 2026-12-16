@@ -42,7 +42,7 @@ try {
     <main class="budget-dashboard">
         <h1 class="budget-title">My budget</h1>
         <p class="budget-add-action">
-            <a class="budget-action-link" href="create-budget.php">Edit Budget</a>
+            <a class="budget-action-link" href="create-budget.php">Manage Budget</a>
         </p>
 
         <?php if ($budgetError !== ''): ?>
