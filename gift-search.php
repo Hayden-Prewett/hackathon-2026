@@ -1,4 +1,4 @@
-i<?php
+<?php
 session_start();
 // If your other pages redirect logged-out users to login.php, copy that check from view-budget.php here.
 
@@ -40,6 +40,7 @@ if ($searched) {
     <title>Xmas Budget Gift Finder</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="gift-search.css">
+    <link rel="icon" href="images/favicon.png">
 </head>
 <body class="gift-body">
     <main class="gift-page">

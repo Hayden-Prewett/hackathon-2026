@@ -25,7 +25,7 @@ body{
     max-width: 450px;
     width: 100%;
     margin: 0 auto;
-    overflow-x: hidden;
+    overflow-x: clip;
     background:
         radial-gradient(circle at 4% 2%, rgba(206, 172, 92, 0.2) 0 5%, transparent 5.4%),
         radial-gradient(circle at 96% 4%, rgba(206, 172, 92, 0.2) 0 4%, transparent 4.4%),
@@ -129,18 +129,31 @@ body{
 }
 
 .add-card{
-    height: 170px;
+    box-sizing: border-box;
+    display: flex;
+    min-height: 170px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     border: 0;
     border-radius: 26px 26px 16px 16px;
     background: #fff;
     color: #000;
     box-shadow: 0 10px 18px rgba(0, 0, 0, 0.09);
     font: 400 27px/1.15 "Single Day", cursive;
+    text-decoration: none;
+}
+
+.add-card:focus-visible,
+.add-card:hover{
+    outline: 3px solid var(--green);
 }
 
 
 .plus{
+    box-sizing: border-box;
     display: flex;
+    flex: 0 0 58px;
     width: 58px;
     height: 58px;
     margin: 8px auto 8px;
@@ -245,12 +258,12 @@ body{
     aspect-ratio: 1;
     margin: 0 auto;
     border-radius: 50%;
-    background: conic-gradient(from -90deg,
-        var(--yellow) 0% 35%,
-        color-mix(in srgb, var(--beige) 55%, var(--green)) 35% 65%,
-        var(--light-red) 65% 80%,
-        var(--dark-red) 80% 90%,
-        var(--green) 90% 100%);
+    background: #e7e7e7;
+}
+
+.pie-chart-empty::after{
+    inset: 20%;
+    background: #fff;
 }
 
 .pie-chart::after{
@@ -274,9 +287,15 @@ body{
 
 .budget-legend li{
     display: grid;
-    grid-template-columns: 10px 1fr auto;
+    grid-template-columns: 10px minmax(0, 1fr) auto;
     gap: 6px;
     align-items: center;
+}
+
+.budget-legend li small{
+    grid-column: 2 / -1;
+    color: #52605a;
+    font: 12px/1.1 Arial, sans-serif;
 }
 
 .legend-swatch{
@@ -300,14 +319,60 @@ body{
 }
 
 .budget-copy h2{
-    margin: 0 0 30px;
+    margin: 0 0 12px;
     font: 900 36px/1 Arial, sans-serif;
 }
 
 .income{
-    margin: 0;
+    margin: 0 0 12px;
     font: 900 48px/0.75 "Mystery Quest", cursive;
     white-space: nowrap;
+}
+
+.income-spent{
+    margin: 0 0 10px;
+    color: #52605a;
+    font: 700 16px/1.2 Arial, sans-serif;
+}
+
+.manage-budget-link,
+.budget-action-link{
+    display: inline-block;
+    padding: 10px 14px;
+    border-radius: 999px;
+    background: var(--green);
+    color: #fff;
+    font: 700 14px/1 Arial, sans-serif;
+    text-decoration: none;
+}
+
+.budget-add-action{
+    margin: -10px 0 20px;
+    text-align: center;
+}
+
+.manage-budget-link:hover,
+.manage-budget-link:focus-visible,
+.budget-action-link:hover,
+.budget-action-link:focus-visible{
+    background: var(--dark-red);
+}
+
+.budget-empty,
+.budget-message{
+    grid-column: 1 / -1;
+    margin: 10px 0 0;
+    color: #52605a;
+    font: 15px/1.4 Arial, sans-serif;
+}
+
+.budget-message{
+    color: #9b1c1c;
+    text-align: center;
+}
+
+.budget-message.is-success{
+    color: var(--green);
 }
 
 /* Send money form */
@@ -349,7 +414,8 @@ body{
     .cards-row{ grid-template-columns: minmax(0, 1fr); gap: 12px; }
     .add-card{
         display: flex;
-        height: 90px;
+        min-height: 90px;
+        flex-direction: row;
         align-items: center;
         justify-content: center;
         gap: 12px;
@@ -545,7 +611,7 @@ body{
 .login-content h1{
     margin: 0 0 clamp(26px, 5vh, 48px);
     color: var(--green);
-    font-family: "Mystery Quest", system-ui;
+    font-family: "Mystery Quest", cursive;
     font-size: clamp(58px, 16.5vw, 78px);
     line-height: 0.9;
     font-weight: 900;
@@ -584,7 +650,7 @@ body{
     border: 6px solid var(--beige);
     border-radius: 38px;
     outline: none;
-    background: rgba(3, 79, 27, 0.34);
+    background: color-mix(in srgb, var(--green) 34%, transparent);
     box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.12);
     color: var(--beige);
     padding: 0 24px;
@@ -593,15 +659,20 @@ body{
 
 .login-message{
     margin: 8px 5% 0;
-    color: whitesmoke;
+    padding: 6px 12px;
+    border: 1px solid var(--light-red);
+    border-radius: 12px;
+    background: var(--dark-red);
+    color: var(--beige);
     font-size: 18px;
     font-weight: 700;
     text-align: left;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
 }
 
 .login-field input:focus{
     border-color: var(--yellow);
-    background: rgba(3, 79, 27, 0.5);
+    background: color-mix(in srgb, var(--green) 50%, transparent);
 }
 
 /* Login links and account actions */
@@ -628,6 +699,13 @@ body{
     text-decoration: underline;
 }
 
+.forgot-link:hover,
+.signup-prompt a:hover,
+.forgot-link:focus-visible,
+.signup-prompt a:focus-visible{
+    color: var(--yellow);
+}
+
 .login-button{
     width: 76%;
     height: clamp(68px, 9vh, 78px);
@@ -644,6 +722,8 @@ body{
 .login-button:hover,
 .login-button:focus-visible{
     background: var(--dark-red);
+    outline: 2px solid var(--yellow);
+    outline-offset: 3px;
 }
 
 .login-button:active{
@@ -654,14 +734,16 @@ body{
 .mobile-bottom-nav{
     position: fixed;
     z-index: 20;
-    left: 50%;
+    top: auto;
+    right: 0;
     bottom: max(10px, env(safe-area-inset-bottom));
+    left: 0;
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     width: min(420px, calc(100vw - 20px));
     box-sizing: border-box;
+    margin: 0 auto;
     padding: 7px 6px;
-    transform: translateX(-50%);
     border: 1px solid rgba(0, 0, 0, 0.1);
     border-radius: 27px;
     background: rgba(255, 255, 255, 0.97);
@@ -714,10 +796,13 @@ body{
 
 /* Budget page */
 .budget-page{
+    position: relative;
     min-height: 100vh;
     background:
-        radial-gradient(circle at 5% 5%, rgba(3, 79, 27, 0.1) 0 3px, transparent 4px),
-        radial-gradient(circle at 95% 32%, rgba(72, 170, 214, 0.12) 0 5px, transparent 6px),
+        radial-gradient(circle at 5% 2%, rgba(3, 79, 27, 0.14) 0 3px, transparent 4px),
+        radial-gradient(circle at 10% 3%, rgba(72, 170, 214, 0.18) 0 2px, transparent 3px),
+        radial-gradient(circle at 96% 58%, rgba(72, 170, 214, 0.17) 0 5px, transparent 6px),
+        radial-gradient(circle at 90% 62%, rgba(72, 170, 214, 0.12) 0 2px, transparent 3px),
         #fff;
     color: #111;
     font-family: "Single Day", cursive;
@@ -726,15 +811,16 @@ body{
 .budget-dashboard{
     box-sizing: border-box;
     min-height: 100vh;
-    padding: 22px 18px 112px;
+    padding: 18px 18px 112px;
 }
 
 .budget-title{
     width: fit-content;
-    margin: 0 auto 24px;
-    padding: 0 20px 5px;
-    border-bottom: 5px solid #111;
-    font: 900 34px/1.1 "Mystery Quest", system-ui;
+    margin: 0 auto 16px;
+    padding: 0 16px 4px;
+    border-bottom: 3px solid #2d7545;
+    color: #205b35;
+    font: 900 29px/1.1 "Mystery Quest", system-ui;
     text-align: center;
 }
 
@@ -742,20 +828,23 @@ body{
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 20px;
+    gap: 14px;
 }
 
 .budget-ring{
     display: grid;
-    width: min(220px, 62vw);
+    width: min(190px, 48vw);
     aspect-ratio: 1;
     place-items: center;
     border-radius: 50%;
     background: conic-gradient(
         from -90deg,
-        #43c663 0deg var(--spent-angle),
-        #d9f0df var(--spent-angle) 360deg
+        var(--green) 0deg min(var(--spent-angle), 120deg),
+        var(--light-red) min(var(--spent-angle), 120deg) min(var(--spent-angle), 240deg),
+        var(--dark-red) min(var(--spent-angle), 240deg) var(--spent-angle),
+        #f0dfdf var(--spent-angle) 360deg
     );
+    box-shadow: 0 4px 16px rgba(126, 18, 29, 0.12);
 }
 
 .budget-ring-center{
@@ -771,17 +860,17 @@ body{
 }
 
 .budget-ring-center strong{
-    font: 700 clamp(25px, 7vw, 34px)/1 Arial, sans-serif;
+    font: 700 clamp(23px, 7vw, 31px)/1 Arial, sans-serif;
 }
 
 .budget-ring-center span{
-    margin-top: 7px;
+    margin-top: 5px;
     color: #52605a;
-    font: 600 13px/1.3 Arial, sans-serif;
+    font: 600 12px/1.3 Arial, sans-serif;
 }
 
 .budget-spending{
-    width: min(100%, 340px);
+    width: min(100%, 380px);
 }
 
 .budget-spending-heading{
@@ -798,42 +887,48 @@ body{
 }
 
 .budget-spending-heading strong{
-    color: #034f1b;
+    color: var(--green);
 }
 
 .budget-spending > p{
-    margin: 5px 0 9px;
+    margin: 3px 0 8px;
     color: #52605a;
     font: 13px/1.3 Arial, sans-serif;
+}
+
+.budget-spending .budget-action-link{
+    margin-top: 6px;
 }
 
 .budget-progress{
     height: 10px;
     overflow: hidden;
     border-radius: 999px;
-    background: #d9f0df;
+    background: #f0dfdf;
 }
 
 .budget-progress span{
     display: block;
     height: 100%;
     border-radius: inherit;
-    background: #43c663;
+    background: linear-gradient(90deg, var(--green), var(--light-red) 55%, var(--dark-red));
+    transition: width 250ms ease;
 }
 
 .spending-categories{
     width: min(100%, 380px);
-    margin: 30px auto 0;
+    margin: 20px auto 0;
 }
 
 .spending-categories h2{
-    margin: 0 0 12px;
-    font: 900 25px/1.1 "Single Day", cursive;
+    margin: 0 0 10px;
+    color: #111;
+    font: 900 23px/1.1 "Single Day", cursive;
 }
 
 .spending-categories ul{
     display: grid;
-    gap: 10px;
+    gap: 8px;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -842,39 +937,310 @@ body{
 .spending-category{
     display: grid;
     grid-template-columns: 42px minmax(0, 1fr) auto;
-    min-height: 52px;
+    min-height: 58px;
     align-items: center;
-    gap: 10px;
-    padding: 5px 10px 5px 6px;
-    border-radius: 16px;
-    background: #e7f0e5;
+    column-gap: 9px;
+    row-gap: 4px;
+    padding: 5px 8px 7px 5px;
+    border: 1px solid rgba(126, 18, 29, 0.14);
+    border-radius: 15px;
+    background: linear-gradient(100deg, #f8ecea, #f4f8f2);
+    box-shadow: 0 3px 9px rgba(126, 18, 29, 0.08);
 }
 
 .category-icon{
     display: grid;
     width: 40px;
     height: 40px;
+    grid-row: span 2;
     place-items: center;
-    border: 3px solid #2d7545;
+    border: 3px solid var(--green);
     border-radius: 50%;
     background: #fff;
-    color: #205b35;
+    color: var(--green);
     font-size: 24px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+.spending-category:nth-child(3n + 2) .category-icon{
+    border-color: var(--light-red);
+    color: var(--light-red);
+}
+
+.spending-category:nth-child(3n) .category-icon{
+    border-color: var(--dark-red);
+    color: var(--dark-red);
 }
 
 .category-name{
+    display: block;
+    min-width: 0;
+    padding: 5px 7px;
+    border-radius: 4px 0 0 4px;
+    background: #dce8d9;
+    color: var(--green);
     font: 700 20px/1.1 "Single Day", cursive;
 }
 
 .category-amount{
-    min-width: 76px;
-    padding: 8px 10px;
-    border: 1px solid #008e80;
-    border-radius: 8px;
+    min-width: 68px;
+    padding: 8px 13px 8px 9px;
+    clip-path: polygon(0 0, 82% 0, 100% 50%, 82% 100%, 0 100%);
     background: #008e80;
     color: #fff;
     font: 600 14px/1 Arial, sans-serif;
     text-align: center;
+}
+
+.category-amounts{
+    display: grid;
+    justify-items: end;
+    gap: 3px;
+    color: var(--dark-red);
+    font: 600 13px/1.1 Arial, sans-serif;
+    white-space: nowrap;
+}
+
+.category-amounts strong{
+    color: var(--green);
+}
+
+.category-over-budget{
+    grid-column: 2 / -1;
+    color: var(--dark-red);
+    font: 700 12px/1.2 Arial, sans-serif;
+}
+
+.category-meter{
+    grid-column: 2 / -1;
+    display: block;
+    height: 5px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #f0dfdf;
+}
+
+.category-meter > span{
+    display: block;
+    width: var(--category-share);
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--green), var(--light-red) 55%, var(--dark-red));
+    transition: width 250ms ease;
+}
+
+.transaction-history{
+    width: min(100%, 380px);
+    margin: 24px auto 0;
+}
+
+.transaction-history h2{
+    margin: 0 0 4px;
+    color: var(--green);
+    font: 900 23px/1.1 "Single Day", cursive;
+}
+
+.transaction-disclaimer{
+    margin: 0 0 12px;
+    color: var(--dark-red);
+    font: 13px/1.35 Arial, sans-serif;
+}
+
+.transaction-history-list{
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.transaction-entry{
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr) auto;
+    min-height: 56px;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border: 1px solid color-mix(in srgb, var(--green) 20%, transparent);
+    border-radius: 15px;
+    background: color-mix(in srgb, var(--beige) 45%, #fff);
+    box-shadow: 0 3px 9px rgba(3, 79, 27, 0.08);
+}
+
+.transaction-icon{
+    display: grid;
+    width: 36px;
+    height: 36px;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--green);
+    color: var(--beige);
+    font-size: 21px;
+}
+
+.transaction-description{
+    display: grid;
+    min-width: 0;
+    gap: 3px;
+}
+
+.transaction-name{
+    overflow: hidden;
+    color: var(--green);
+    font: 700 18px/1.1 "Single Day", cursive;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.transaction-details{
+    color: var(--dark-red);
+    font: 12px/1.2 Arial, sans-serif;
+}
+
+.transaction-amount{
+    color: var(--dark-red);
+    font: 700 14px/1 Arial, sans-serif;
+    white-space: nowrap;
+}
+
+.budget-management .budget-form-section{
+    width: min(100%, 380px);
+    margin: 24px auto 0;
+    padding: 18px;
+    box-sizing: border-box;
+    border-radius: 18px;
+    background: #e7f0e5;
+}
+
+.budget-form-section h2{
+    margin: 0 0 7px;
+    font: 900 25px/1.1 "Single Day", cursive;
+}
+
+.budget-form-section > p{
+    margin: 0 0 14px;
+    color: #52605a;
+    font: 13px/1.4 Arial, sans-serif;
+}
+
+.card-prototype-message{
+    margin: 8px 0 0;
+    color: var(--dark-red);
+    font: 700 16px/1.3 "Single Day", cursive;
+}
+
+.card-add-page .budget-form-section{
+    border: 1px solid color-mix(in srgb, var(--green) 20%, transparent);
+    background: color-mix(in srgb, var(--beige) 45%, #fff);
+}
+
+.card-add-page .budget-category-form label{
+    color: var(--green);
+    font: 700 18px/1.2 "Single Day", cursive;
+}
+
+.card-add-page .budget-category-form input{
+    border-color: color-mix(in srgb, var(--green) 28%, #fff);
+    font: 16px "Single Day", cursive;
+}
+
+.card-add-page .budget-category-form input:focus{
+    outline-color: var(--green);
+}
+
+.card-add-page .budget-category-form button{
+    background: var(--green);
+    color: var(--beige);
+    font: 700 18px/1 "Single Day", cursive;
+}
+
+.budget-category-form{
+    display: grid;
+    gap: 8px;
+}
+
+.budget-category-form label{
+    margin-top: 4px;
+    font: 700 14px/1.2 Arial, sans-serif;
+}
+
+.budget-category-form input{
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 42px;
+    padding: 9px 11px;
+    border: 1px solid #b9cbb8;
+    border-radius: 10px;
+    background: #fff;
+    font: 16px Arial, sans-serif;
+}
+
+.budget-category-form input:focus{
+    outline: 2px solid #2d7545;
+    outline-offset: 1px;
+}
+
+.budget-category-form button,
+.delete-category-form button{
+    min-height: 40px;
+    padding: 8px 13px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--green);
+    color: #fff;
+    font: 700 14px Arial, sans-serif;
+    cursor: pointer;
+}
+
+.budget-category-form button{
+    margin-top: 8px;
+}
+
+.delete-category-form{
+    grid-column: 2 / -1;
+    justify-self: end;
+}
+
+.spent-form{
+    grid-column: 2 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 7px;
+    align-items: end;
+    width: 100%;
+}
+
+.spent-form label{
+    grid-column: 1 / -1;
+    font: 700 12px/1.2 Arial, sans-serif;
+}
+
+.spent-form input{
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: 34px;
+    padding: 6px 9px;
+    border: 1px solid #b9cbb8;
+    border-radius: 8px;
+    background: #fff;
+    font: 14px Arial, sans-serif;
+}
+
+.spent-form button{
+    min-height: 34px;
+    padding: 7px 10px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--green);
+    color: #fff;
+    font: 700 12px Arial, sans-serif;
+    cursor: pointer;
+}
+
+.delete-category-form button{
+    min-height: 32px;
+    background: #7e121d;
+    font-size: 12px;
 }
 
 @media (min-width: 600px){
@@ -888,4 +1254,14 @@ body{
     .budget-overview{
         gap: 24px;
     }
+}
+
+/* credits section */
+.credits-section{
+    margin-top: 50px;
+}
+
+.credits-section a{
+    text-decoration: underline;
+    color: black;
 }
