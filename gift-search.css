@@ -14,6 +14,8 @@
     --gift-over: #b3402f;
 
     margin: 0;
+    width: 100%;
+    max-width: none;
     min-height: 100vh;
     background-color: #0c3b22;
 
