@@ -1,4 +1,4 @@
-<?php
+      <?php
 // Serper.dev (Google Shopping) helper for the gift finder.
 // Results use the same shape as ebay.php, so the page, sorting and budget flags work with both:
 // name, price, currency, shipping (a number or null), store, url, image,
@@ -30,6 +30,26 @@ function serper_parse_delivery(string $text): array
     return [null, $text];
 }
 
+function serper_filter_low_price_outliers(array $results): array
+{
+    $prices = array_column($results, 'price');
+    if (count($prices) < 3) {
+        return $results;
+    }
+
+    sort($prices, SORT_NUMERIC);
+    $middle = intdiv(count($prices), 2);
+    $median = count($prices) % 2 === 0
+        ? ($prices[$middle - 1] + $prices[$middle]) / 2
+        : $prices[$middle];
+    $minimumExpectedPrice = $median * 0.5;
+
+    return array_values(array_filter(
+        $results,
+        fn($item) => $item['price'] >= $minimumExpectedPrice
+    ));
+}
+
 function serper_search(array $cfg, string $query, int $limit = 40): array
 {
     // Each shopping search costs credits, so reuse results for the same search for 10 minutes.
@@ -37,7 +57,7 @@ function serper_search(array $cfg, string $query, int $limit = 40): array
     if (is_file($cacheFile) && filemtime($cacheFile) > time() - 600) {
         $cached = json_decode((string) file_get_contents($cacheFile), true);
         if (is_array($cached)) {
-            return $cached;
+            return serper_filter_low_price_outliers($cached);
         }
     }
 
@@ -96,6 +116,7 @@ function serper_search(array $cfg, string $query, int $limit = 40): array
         ];
     }
 
+    $results = serper_filter_low_price_outliers($results);
     file_put_contents($cacheFile, json_encode($results));
     return $results;
 }
