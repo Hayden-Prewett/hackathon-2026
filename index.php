@@ -161,7 +161,7 @@ $chartStyle = $chartSegments
             <p><a href="https://haydenp.co.uk/" target="_blank"> Hayden Prewett </a></p>
             <p><a href="https://www.linkedin.com/in/andrii-volovelskyi-0203a1329" target="_blank"> Andrii Volovelskyi </a></p>
             <p><a href="https://www.linkedin.com/in/mohammad-bayat-157561449/" target="_blank"> Mohammad Bayat </a></p>
-            <p> Otto Carimbo </p>
+            <p><a href="https://www.linkedin.com/in/otto-carimbo-06a052444/"> Otto Carimbo </a></p>
         </section>
     </main>
 
