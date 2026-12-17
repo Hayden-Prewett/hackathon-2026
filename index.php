@@ -157,7 +157,7 @@ $chartStyle = $chartSegments
 
         <!-- Credits -->
         <section class="credits-section">
-            <h2> Designed & Developed by: </h2>
+            <h2> Designed & Developed by group 6: </h2>
             <p><a href="https://haydenp.co.uk/" target="_blank"> Hayden Prewett </a></p>
             <p><a href="https://www.linkedin.com/in/andrii-volovelskyi-0203a1329" target="_blank"> Andrii Volovelskyi </a></p>
             <p><a href="https://www.linkedin.com/in/mohammad-bayat-157561449/" target="_blank"> Mohammad Bayat </a></p>
